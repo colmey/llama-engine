@@ -30,7 +30,7 @@ RUN cmake -S . -B build -G Ninja \
       -DCMAKE_BUILD_TYPE=Release \
       -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=${CUDA_ARCH} \
       -DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON \
-      -DLLAMA_CURL=ON -DLLAMA_BUILD_TESTS=OFF \
+      -DLLAMA_BUILD_TESTS=OFF \
       -DCMAKE_EXE_LINKER_FLAGS=-Wl,--allow-shlib-undefined \
     && cmake --build build -j --config Release
 # Binaries (llama-server, ...) and their .so deps all land in build/bin — copy that wholesale.

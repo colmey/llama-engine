@@ -15,11 +15,24 @@
 # /v1 is accepted and stripped).
 set -euo pipefail
 
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_root="$(cd "${script_dir}/.." && pwd)"
+
 base_url="${LLM_BASE_URL:-http://127.0.0.1:8081}"
 base_url="${base_url%/v1}"
 base_url="${base_url%/}"
 
-curl -fsS "${base_url}/unload" >/dev/null && echo "llm: model unloaded, VRAM freed"
+api_key="${LLM_API_KEY:-}"
+if [ -z "${api_key}" ] && [ -r "${repo_root}/.api-key" ]; then
+  api_key="$(tr -d '[:space:]' < "${repo_root}/.api-key")"
+fi
+
+auth_args=()
+if [ -n "${api_key}" ]; then
+  auth_args=(-H "Authorization: Bearer ${api_key}")
+fi
+
+curl -fsS "${auth_args[@]}" "${base_url}/unload" >/dev/null && echo "llm: model unloaded, VRAM freed"
 
 # Used as a launcher wrapper? Now that the GPU is free, run the wrapped command.
 if [ "$#" -gt 0 ]; then
