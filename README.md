@@ -210,6 +210,7 @@ For a bigger permanent cushion instead, raise `--n-cpu-moe` in the model's confi
 | `.api-key` | The secret itself (git-ignored). |
 | `scripts/chat.py` | Dependency-free streaming chat client / smoke test. |
 | `scripts/benchmark.py` | Dependency-free cold-load and generation-speed benchmark. |
+| `scripts/eval_ab.py` | Dependency-free 5-task coding, debugging, long-context, and tool-loop A/B harness. |
 | `scripts/llm-unload.sh` | Free GPU VRAM now (`GET /unload`); |
 | `scripts/vram-guard.sh` | Sidecar that auto-evicts the model under VRAM pressure. |
 | `models/` | Your GGUF files (git-ignored data). |

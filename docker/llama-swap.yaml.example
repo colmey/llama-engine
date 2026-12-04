@@ -9,7 +9,7 @@ macros:
   llama-server: >-
     /opt/llama/bin/llama-server
     --host 0.0.0.0 --port ${PORT}
-    -fa on --jinja --no-webui --metrics
+    -fa on --jinja --no-ui --metrics
 
 models:
   # One model block. The key ("example-model") is the id clients send as `model`;
